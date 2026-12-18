@@ -1,0 +1,25 @@
+services:
+  test-db:
+    image: mysql:8.0
+    container_name: mysql-test-db
+
+    environment:
+      MYSQL_ROOT_PASSWORD: ${TEST_MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: employee_test_db
+      MYSQL_USER: test_user
+      MYSQL_PASSWORD: ${TEST_DB_PASSWORD}
+
+    ports:
+      - "3307:3306"
+
+    volumes:
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'mysqladmin ping -h 127.0.0.1 -P 3306 --protocol=tcp -uroot -p"$${MYSQL_ROOT_PASSWORD}" --silent'
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 20s

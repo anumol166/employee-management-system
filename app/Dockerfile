@@ -1,7 +1,13 @@
-FROM node:18
-WORKDIR app/
+FROM node:24
+
+WORKDIR /app
+
 COPY package*.json ./
-RUN npm install 
-COPY . . 
+
+RUN npm ci
+
+COPY . .
+
 EXPOSE 3000
-CMD ["node" , "app.js"]
+
+CMD ["node", "app.js"]

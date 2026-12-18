@@ -167,5 +167,10 @@ async function startServer() {
     });
 }
 
-startServer();
+// Export Express application for automated testing
+module.exports = app;
 
+// Start server only when this file is executed directly
+if (require.main === module) {
+    startServer();
+}
