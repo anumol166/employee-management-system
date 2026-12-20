@@ -3,9 +3,8 @@ services:
 
   # Node.js application
   app:
-    build:
-      context: ./app
-    image: employee-management-app:v1
+    image: anumol166/employee-management-app:latest
+    pull_policy: always
     container_name: employee-app
     ports:
       - "3000:3000"
@@ -48,3 +47,4 @@ services:
 # Persistent database storage
 volumes:
   mysql_data:
+
